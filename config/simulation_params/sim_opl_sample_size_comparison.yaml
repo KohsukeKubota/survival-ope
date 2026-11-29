@@ -1,0 +1,26 @@
+experiment_name: "opl_sample_size_comparison"
+
+base_params:
+  include_cost: False
+  gradient_methods: ["IPS", "DR", "IPCW-IPS", "IPCW-DR"]
+  n_actions: 10
+  context_dim: 10
+  censoring_correction: -0.4
+  hidden_dims: [64, 64]
+  tau: 2.0
+  beta: 1.0        
+  n_test: 100000   
+  n_seeds: 100     
+  base_seed: 0
+  mu_standardization: population
+
+  rho: 0.3       
+  lr: 0.01
+  lambda_lr: 0.005
+  n_epochs: 200
+  batch_size: 256
+  val_split: 0.3
+  patience: 10
+
+varied_params:
+  n_train: [500, 1000, 2000, 5000, 10000]

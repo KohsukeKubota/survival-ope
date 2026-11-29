@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+output/
+data/starbucks/
+*.zip
+.DS_Store
+output_repro/

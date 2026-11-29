@@ -1,0 +1,17 @@
+experiment_name: "ope_censoring_comparison"
+
+base_params:
+  n_actions: 10 
+  context_dim: 10
+  censoring_correction: -0.4
+  tau: 2.0
+  beta: 1.0
+  n_test: 100000
+  n_seeds: 100 
+  base_seed: 0
+  mu_standardization: population
+
+varied_params:
+  n_train: [10000] 
+  rho: [0.1, 0.2, 0.3, 0.4, 0.5] 
+  epsilon: [0.0] 
