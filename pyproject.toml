@@ -1,0 +1,98 @@
+[project]
+name = "survope"
+version = "1.0.0"
+description = "Off-policy evaluation and learning for survival outcomes under censoring (IJCAI 2026)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Kohsuke Kubota" },
+    { name = "Mitsuhiro Takahashi" },
+    { name = "Yuta Saito" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "lifelines>=0.28",
+    "torch>=2.2",
+    "tqdm>=4.66",
+]
+keywords = ["off-policy evaluation", "off-policy learning", "survival analysis", "censoring", "causal inference"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+experiments = [
+    "scikit-survival>=0.22",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "PyYAML>=6.0",
+]
+
+[project.urls]
+Paper = "https://doi.org/10.24963/ijcai.2026/253"
+arXiv = "https://arxiv.org/abs/2603.22900"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/survope"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: long-running tests (run with -m slow)",
+    "starbucks: requires the Kaggle Starbucks data in data/starbucks",
+]
+addopts = "-m 'not slow and not starbucks'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+# The lock file pins the versions used to produce the results in the paper
+# (and the golden files in tests/regression). Installing with pip uses the
+# looser ranges above.
+[tool.uv]
+constraint-dependencies = [
+    "numpy==2.2.6",
+    "pandas==2.3.3",
+    "scipy==1.15.3",
+    "scikit-learn==1.7.2",
+    "lifelines==0.30.0",
+    "torch==2.9.1",
+    "scikit-survival==0.25.0",
+    "matplotlib==3.10.9",
+    "seaborn==0.13.2",
+    "tqdm==4.70.1",
+    "PyYAML==6.0.4",
+    "autograd==1.9.1",
+    "formulaic==1.2.2",
+    "joblib==1.6.0",
+    "threadpoolctl==3.8.0",
+]
+
+# On Linux and Windows, install the CPU build of PyTorch (the PyPI build pulls
+# several GB of CUDA libraries that the experiments do not use).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]

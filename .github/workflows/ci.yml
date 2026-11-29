@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS on Apple silicon is the reference platform (bit-for-bit regression tests).
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      OMP_NUM_THREADS: "1"
+      SURVOPE_DIFF_REPORT: regression_diff.json
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: Install
+        run: uv sync --all-extras
+      - name: Lint
+        run: uv run ruff check src tests examples experiments
+      - name: Test
+        run: uv run pytest -q --tb=short
+      - name: Regression differences from the golden files
+        if: always()
+        shell: bash
+        run: cat regression_diff.json || true

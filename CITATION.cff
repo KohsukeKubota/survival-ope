@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "survope: Off-Policy Evaluation and Learning for Survival Outcomes Under Censoring"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/KohsukeKubota/survival-ope"
+authors:
+  - family-names: Kubota
+    given-names: Kohsuke
+  - family-names: Takahashi
+    given-names: Mitsuhiro
+  - family-names: Saito
+    given-names: Yuta
+keywords:
+  - off-policy evaluation
+  - off-policy learning
+  - survival analysis
+  - censoring
+preferred-citation:
+  type: conference-paper
+  title: "Off-Policy Evaluation and Learning for Survival Outcomes Under Censoring"
+  authors:
+    - family-names: Kubota
+      given-names: Kohsuke
+    - family-names: Takahashi
+      given-names: Mitsuhiro
+    - family-names: Saito
+      given-names: Yuta
+  collection-title: "Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26"
+  conference:
+    name: "IJCAI 2026"
+  start: 2273
+  end: 2281
+  year: 2026
+  doi: "10.24963/ijcai.2026/253"

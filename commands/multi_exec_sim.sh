@@ -1,3 +1,0 @@
-bash commands/exec_sim_ope.sh config/simulation_params/sim_ope_sample_size_comparison.yaml
-bash commands/exec_sim_ope.sh config/simulation_params/sim_ope_censoring_comparison.yaml
-bash commands/exec_sim_ope.sh config/simulation_params/sim_ope_epsilon_comparison.yaml
