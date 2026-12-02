@@ -11,7 +11,7 @@ with the code to reproduce every experiment in our IJCAI 2026 paper.
 
 > Kohsuke Kubota, Mitsuhiro Takahashi, Yuta Saito.
 > **Off-Policy Evaluation and Learning for Survival Outcomes Under Censoring.**
-> *IJCAI 2026.* [[paper]](https://doi.org/10.24963/ijcai.2026/253) [[arXiv]](https://arxiv.org/abs/2603.22900)
+> *IJCAI 2026.* [[paper]](https://doi.org/10.24963/ijcai.2026/253) [[arXiv]](https://arxiv.org/abs/2603.22900) [[project page]](https://kkubota.com/publication/ijcai2026offpolicy/)
 
 ## Why censoring matters
 
