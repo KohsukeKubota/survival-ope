@@ -5,9 +5,12 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-This repository contains **`survope`**, the reference implementation of censoring-aware
-off-policy evaluation (OPE) and off-policy learning (OPL) for survival outcomes, together
-with the code to reproduce every experiment in our IJCAI 2026 paper.
+**`survope`** is a Python library for off-policy evaluation (OPE) and learning
+with right-censored survival outcomes. Estimate restricted mean survival time
+(RMST) from logged actions with IPCW-IPS or IPCW-DR, then learn a policy
+with an optional budget constraint.
+
+[Run the Python example](examples/quickstart.py) · [Open the notebook](examples/quickstart.ipynb) · [Reproduce the experiments](#reproducing-the-paper) · [Cite the paper](#citation)
 
 > Kohsuke Kubota, Mitsuhiro Takahashi, Yuta Saito.
 > **Off-Policy Evaluation and Learning for Survival Outcomes Under Censoring.**
@@ -25,12 +28,13 @@ Standard OPE estimators treat the censoring time as if it were the event time an
   <img src="docs/images/teaser.png" width="560" alt="Naive estimators treat censored observations as events and underestimate the policy value">
 </p>
 
-We correct this bias with inverse probability of censoring weighting (IPCW) and estimate the
-**restricted mean survival time (RMST)** of a target policy.
+Inverse probability of censoring weighting (IPCW) accounts for the chance of
+remaining under observation. Both estimators assume action overlap, conditionally
+independent censoring given context and action, and a correctly specified censoring model.
 
 | | What it does |
 |---|---|
-| **IPCW-IPS** | Unbiased RMST estimator that re-weights observed events by the inverse probability of remaining uncensored |
+| **IPCW-IPS** | Uses the logging policy’s action probabilities and censoring weights to estimate RMST |
 | **IPCW-DR** | Doubly robust version that adds an outcome (survival) model and stays consistent if either the propensity score or the outcome model is correct |
 | **Policy learning** | Policy gradients built on IPCW-IPS / IPCW-DR, including a primal-dual method for maximizing survival under a budget constraint |
 
@@ -54,7 +58,8 @@ no builds for them.
 ## Quickstart
 
 ```python
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 from survope import (SurvivalDataGenerator, NuisanceModelWrapper,
                      IPSEstimator, IPCWDREstimator, OffPolicyGradientLearner)
 
@@ -69,17 +74,21 @@ df["action"], df["T"], df["event"] = log["action"], log["T"], log["event"]
 nuisance = NuisanceModelWrapper()
 nuisance.fit_all(df, context_cols=cols, action_col="action", time_col="T", event_col="event")
 
-# evaluate a target policy pi_e (an n x n_actions matrix of action probabilities)
+# Evaluate a uniform target policy. Replace each row with the probabilities
+# your own policy assigns to actions 0 through 9 for that context.
+pi_e = np.full((len(df), 10), 1.0 / 10)
 v_naive = IPSEstimator(nuisance, tau=2.0, n_time_grids=100).estimate(df, pi_e)
 v_ipcw_dr = IPCWDREstimator(nuisance, tau=2.0, n_time_grids=100).estimate(df, pi_e)
+print(f"Uniform policy RMST (naive IPS = {v_naive:.3f}, IPCW-DR = {v_ipcw_dr:.3f})")
 
 # learn a policy that maximizes the RMST
 learner = OffPolicyGradientLearner(context_dim=10, n_actions=10, estimator_type="IPCW-DR", tau=2.0)
 learner.fit(df, nuisance)
 ```
 
-The full script is [`examples/quickstart.py`](examples/quickstart.py), and a step-by-step notebook
-version is [`examples/quickstart.ipynb`](examples/quickstart.ipynb). The script prints:
+The [full script](examples/quickstart.py) and [step-by-step notebook](examples/quickstart.ipynb)
+use an epsilon-greedy target policy based on the simulator's true RMST for each action.
+For that policy, the script prints the following results.
 
 ```
 censoring rate: 28.7%
